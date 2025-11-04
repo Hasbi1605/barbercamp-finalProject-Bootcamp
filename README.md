@@ -1,14 +1,14 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/lI5-VUUL)
 ## **`Information for the Final Project Repository`**
 
-### **`Title: ???`**
+### **`Title: Sistem Point of Sale dan Booking Online Barbershop`**
 
 ---
 
-### **`Kelompok 0?:`**
+### **`Kelompok 8:`**
 
-- **Name???**
-- **Name???**
+- **Muhammad Hasbi Ash Shiddiqi**
+- **Dea Amelia Setyorini**
 - **Name???**
 - **Name???**
 - **Name???**
@@ -25,8 +25,8 @@
 
 _(silahkan edit sesuai kebutuhan, ex:)_
 
-- [Slide of Presentation](#)
-- [BPMN - Draw IO](#)
+- [Slide of Presentation](https://www.canva.com/design/DAG3waJAyRg/YM_JKDI-ZIMoqZDxY2y4-g/edit?utm_content=DAG3waJAyRg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+- [BPMN - Draw IO](https://drive.google.com/file/d/1YAazbb8bVtMJ5cOzCznryPKW07W67yZB/view?usp=sharing)
 - [Entity Relational Diagram - Draw IO](#)
 - [Data Dummy - Google Sheet](#)
 - [Progress of Project - Google Sheet](#)
