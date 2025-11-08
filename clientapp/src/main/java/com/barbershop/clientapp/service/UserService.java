@@ -31,19 +31,19 @@ public class UserService {
         return response.getBody();
     }
 
-//    public User getById(Long id) {
-//        return restTemplate.getForObject(url + "/" + id, User.class);
-//    }
-//
-//    public User create(User user) {
-//        return restTemplate.postForObject(url, user, User.class);
-//    }
-//
-//    public void update(Long id, User user) {
-//        restTemplate.put(url + "/" + id, user);
-//    }
-//
-//    public void delete(Long id) {
-//        restTemplate.delete(url + "/" + id);
-//    }
+    public User getById(Long id) {
+        return restTemplate.getForObject(url + "/" + id, User.class);
+    }
+
+    public User create(User user) {
+        return restTemplate.postForObject(url, user, User.class);
+    }
+
+    public void update(Long id, User user) {
+        restTemplate.put(url + "/" + id, user);
+    }
+
+    public void delete(Long id) {
+        restTemplate.delete(url + "/" + id);
+    }
 }
