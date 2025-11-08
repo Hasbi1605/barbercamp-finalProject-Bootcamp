@@ -2,6 +2,7 @@ package com.barbershop.serverapp.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.CreationTimestamp;
 
 @Entity
 @Table(name = "users")
@@ -26,9 +27,9 @@ public class User {
     @Column(nullable = false)
     private String role;
 
-    @Column(name = "created_at", nullable = false)
-    private LocalDateTime createdAt = LocalDateTime.now();
-
+    @Column(name = "created_at", nullable = false, updatable = false)
+    @CreationTimestamp
+    private LocalDateTime createdAt;
 
     public User() {}
 
@@ -40,6 +41,7 @@ public class User {
         this.role = role;
     }
 
+    // Getter & Setter
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
