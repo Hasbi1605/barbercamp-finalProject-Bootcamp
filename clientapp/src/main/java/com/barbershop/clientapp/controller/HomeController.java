@@ -45,16 +45,6 @@ public class HomeController {
         return "admin/index";
     }
 
-    @GetMapping("/admin/reservations")
-    public String showReservations() {
-        return "admin/reservations"; 
-    }
-
-    @GetMapping("/admin/services")
-    public String showServices() {
-        return "admin/services"; 
-    }
-
     @GetMapping("/admin/login")
     public String showAdminLogin() {
         return "admin/login"; 
@@ -65,13 +55,4 @@ public class HomeController {
         return "public/index";
     }
 
-    @GetMapping("/admin/kapster")
-    public String showKapster () {
-        return "admin/kapster";
-    }
-
-    @GetMapping("/admin/users")
-    public String showUser() {
-        return"admin/users";
-    }
 }

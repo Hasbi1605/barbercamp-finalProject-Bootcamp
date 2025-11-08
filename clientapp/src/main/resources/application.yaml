@@ -1,2 +1,5 @@
 server:
-  port: 8080 
+  port: 8080
+
+api:
+  base-url: http://localhost:9000/api
