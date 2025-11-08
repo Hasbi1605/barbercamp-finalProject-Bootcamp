@@ -23,26 +23,6 @@ public class HomeController {
         return "public/service";
     }
 
-    @GetMapping("/price")
-    public String showPricePage() {
-        return "public/price";
-    }
-
-    @GetMapping("/team")
-    public String showTeamPage() {
-        return "public/team";
-    }
-
-    @GetMapping("/open")
-    public String showOpenPage() {
-        return "public/open";
-    }
-    
-    @GetMapping("/testimonial")
-    public String showTestimonialPage() {
-        return "public/testimonial";
-    }
-
     @GetMapping("/contact")
     public String showContactPage() {
         return "public/contact";
@@ -52,32 +32,27 @@ public class HomeController {
     public String showBookingPage() {
         return "public/booking";
     }
+    
+    @GetMapping("/login")
+    public String showLoginPage() {
+        return "public/login";
+    }
+
+  // HALAMAN ADMIN
 
     @GetMapping("/admin")
-    public String showAdminDashboard() {
+    public String showPOS() {
         return "admin/index";
     }
 
-      // HALAMAN ADMIN
-    
-    @GetMapping("/admin/buttons")
-    public String showAdminButtons() {
-        return "admin/buttons"; 
-    }
-    
-    @GetMapping("/admin/cards")
-    public String showAdminCards() {
-        return "admin/cards"; 
+    @GetMapping("/admin/reservations")
+    public String showReservations() {
+        return "admin/reservations"; 
     }
 
-    @GetMapping("/admin/charts")
-    public String showAdminCharts() {
-        return "admin/charts"; 
-    }
-
-    @GetMapping("/admin/tables")
-    public String showAdminTables() {
-        return "admin/tables"; 
+    @GetMapping("/admin/services")
+    public String showServices() {
+        return "admin/services"; 
     }
 
     @GetMapping("/admin/login")
@@ -85,13 +60,18 @@ public class HomeController {
         return "admin/login"; 
     }
 
-    @GetMapping("/admin/register")
-    public String showAdminRegister() {
-        return "admin/register";
+    @GetMapping("/admin/public")
+    public String showPublicPage () {
+        return "public/index";
     }
-    
-    @GetMapping("/admin/forgot-password")
-    public String showForgotPass() {
-        return "admin/forgot-password";
+
+    @GetMapping("/admin/kapster")
+    public String showKapster () {
+        return "admin/kapster";
+    }
+
+    @GetMapping("/admin/users")
+    public String showUser() {
+        return"admin/users";
     }
 }
