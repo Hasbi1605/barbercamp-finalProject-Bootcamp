@@ -41,4 +41,12 @@ public class ReservationController {
     public void delete(@PathVariable Long id) {
         reservationService.delete(id);
     }
+
+    @PutMapping("/{id}/status")
+    public Reservation updateStatus(@PathVariable Long id, @RequestBody Reservation.Status status) {
+        Reservation reservation = reservationService.getById(id);
+        reservation.setStatus(status);
+        return reservationService.save(reservation);
+    }
+
 }
