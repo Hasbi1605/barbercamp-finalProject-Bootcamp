@@ -46,4 +46,18 @@ public class ReservationService {
     public void delete(Long id) {
         restTemplate.delete(url + "/" + id);
     }
+    public void updateStatus(Long id, Reservation.Status status) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        HttpEntity<Reservation.Status> request = new HttpEntity<>(status, headers);
+
+        restTemplate.exchange(
+                url + "/" + id + "/status",
+                HttpMethod.PUT,
+                request,
+                Reservation.class
+        );
+    }
+
+
 }

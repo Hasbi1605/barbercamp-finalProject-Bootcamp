@@ -47,4 +47,16 @@ public class ReservationController {
         model.addAttribute("reservation", reservation);
         return "admin/detail-reservation";
     }
+    @PostMapping("/accept/{id}")
+    public String accept(@PathVariable Long id) {
+        reservationService.updateStatus(id, Reservation.Status.CONFIRMED);
+        return "redirect:/admin/reservations";
+    }
+
+    @PostMapping("/decline/{id}")
+    public String decline(@PathVariable Long id) {
+        reservationService.updateStatus(id, Reservation.Status.CANCELLED);
+        return "redirect:/admin/reservations";
+    }
+
 }
