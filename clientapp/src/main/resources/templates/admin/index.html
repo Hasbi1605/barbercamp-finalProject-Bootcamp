@@ -168,7 +168,30 @@
                         <th>Actions</th>
                       </tr>
                     </thead>
-                    <tbody id="transactionTableBody"></tbody>
+                    <tbody>
+                      <tr th:each="transaction : ${transactions}">
+                        <td th:text="${transaction.id}"></td>
+                        <td th:text="${transaction.customerName}"></td>
+                        <td th:text="${transaction.serviceName}"></td>
+                        <td th:text="${transaction.kapsterName}"></td>
+                        <td th:text="'Rp ' + ${#numbers.formatDecimal(transaction.totalPrice, 0, 'COMMA', 0, 'POINT')}"></td>
+                        <td th:text="${#temporals.format(transaction.date, 'dd-MM-yyyy HH:mm')}"></td>
+                        <td>
+                          <span
+                            th:class="${transaction.status=='COMPLETED' ? 'text-success fw-bold' :
+                                       transaction.status=='PENDING' ? 'text-warning fw-bold' :
+                                       'text-danger fw-bold'}"
+                            th:text="${transaction.status}"
+                          ></span>
+                        </td>
+                        <td>
+                          <button class="btn btn-sm btn-warning" data-toggle="modal" th:data-target="'#editTransactionModal' + ${transaction.id}">Edit</button>
+                          <form th:action="@{'/admin/transactions/delete/' + ${transaction.id}}" method="get" style="display: inline-block">
+                            <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                          </form>
+                        </td>
+                      </tr>
+                    </tbody>
                   </table>
                 </div>
               </div>
@@ -192,30 +215,33 @@
               <span aria-hidden="true">×</span>
             </button>
           </div>
-          <form id="addTransactionForm">
+          <form th:action="@{/admin/transactions}" method="post">
             <div class="modal-body">
               <div class="form-group">
                 <label for="customerName">Customer Name</label>
-                <input type="text" class="form-control" id="customerName" required />
+                <input type="text" class="form-control" id="customerName" name="customerName" required />
               </div>
               <div class="form-group">
                 <label for="serviceSelect">Service</label>
-                <select class="form-control" id="serviceSelect" required>
+                <select class="form-control" id="serviceSelect" name="serviceId" required>
                   <option value="">Select Service</option>
-                  <!-- Options will be loaded via JavaScript -->
+                  <option th:each="svc : ${services}" th:value="${svc.id}" th:text="${svc.name}" th:attr="data-price=${svc.price},data-name=${svc.name}"></option>
                 </select>
+                <input type="hidden" id="serviceName" name="serviceName" />
               </div>
               <div class="form-group">
                 <label for="kapsterSelect">Kapster</label>
-                <select class="form-control" id="kapsterSelect" required>
+                <select class="form-control" id="kapsterSelect" name="kapsterId" required>
                   <option value="">Select Kapster</option>
-                  <!-- Options will be loaded via JavaScript -->
+                  <option th:each="kps : ${kapsters}" th:value="${kps.id}" th:text="${kps.name}" th:attr="data-name=${kps.name}"></option>
                 </select>
+                <input type="hidden" id="kapsterName" name="kapsterName" />
               </div>
               <div class="form-group">
                 <label for="totalPrice">Total Price</label>
-                <input type="number" class="form-control" id="totalPrice" readonly />
+                <input type="number" class="form-control" id="totalPrice" name="totalPrice" readonly />
               </div>
+              <input type="hidden" name="status" value="PENDING" />
             </div>
             <div class="modal-footer">
               <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
@@ -247,12 +273,14 @@
                 <label for="editServiceSelect">Service</label>
                 <select class="form-control" id="editServiceSelect" required>
                   <option value="">Select Service</option>
+                  <option th:each="svc : ${services}" th:value="${svc.id}" th:text="${svc.name}" th:attr="data-price=${svc.price}"></option>
                 </select>
               </div>
               <div class="form-group">
                 <label for="editKapsterSelect">Kapster</label>
                 <select class="form-control" id="editKapsterSelect" required>
                   <option value="">Select Kapster</option>
+                  <option th:each="kps : ${kapsters}" th:value="${kps.id}" th:text="${kps.name}"></option>
                 </select>
               </div>
               <div class="form-group">
@@ -266,6 +294,64 @@
               <div class="form-group">
                 <label for="editTotalPrice">Total Price</label>
                 <input type="number" class="form-control" id="editTotalPrice" readonly />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+              <button class="btn btn-primary" type="submit">Update Transaction</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Transaction Modal (per transaction) -->
+    <div th:each="transaction : ${transactions}" th:id="'editTransactionModal' + ${transaction.id}" class="modal fade" tabindex="-1">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <form th:action="@{'/admin/transactions/update/' + ${transaction.id}}" method="post">
+            <div class="modal-header">
+              <h5 class="modal-title">Edit Transaction</h5>
+              <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+              <div class="form-group">
+                <label>Customer Name</label>
+                <input type="text" class="form-control" name="customerName" th:value="${transaction.customerName}" required />
+              </div>
+              <div class="form-group">
+                <label>Service</label>
+                <select class="form-control" name="serviceId" required onchange="updateEditPrice(this)">
+                  <option th:each="svc : ${services}" 
+                          th:value="${svc.id}" 
+                          th:text="${svc.name}" 
+                          th:selected="${svc.id == transaction.serviceId}"
+                          th:attr="data-price=${svc.price},data-name=${svc.name}"></option>
+                </select>
+                <input type="hidden" name="serviceName" th:value="${transaction.serviceName}" />
+              </div>
+              <div class="form-group">
+                <label>Kapster</label>
+                <select class="form-control" name="kapsterId" required>
+                  <option th:each="kps : ${kapsters}" 
+                          th:value="${kps.id}" 
+                          th:text="${kps.name}"
+                          th:selected="${kps.id == transaction.kapsterId}"
+                          th:attr="data-name=${kps.name}"></option>
+                </select>
+                <input type="hidden" name="kapsterName" th:value="${transaction.kapsterName}" />
+              </div>
+              <div class="form-group">
+                <label>Status</label>
+                <select class="form-control" name="status" required>
+                  <option value="PENDING" th:selected="${transaction.status=='PENDING'}">Pending</option>
+                  <option value="COMPLETED" th:selected="${transaction.status=='COMPLETED'}">Completed</option>
+                  <option value="CANCELLED" th:selected="${transaction.status=='CANCELLED'}">Cancelled</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Total Price</label>
+                <input type="number" class="form-control" name="totalPrice" th:value="${transaction.totalPrice}" readonly />
               </div>
             </div>
             <div class="modal-footer">
@@ -297,8 +383,7 @@
     </div>
 
     <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="display: none">
-    </div>
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="display: none"></div>
 
     <!-- Bootstrap core JavaScript-->
     <script th:src="@{/admin/vendor/jquery/jquery.min.js}"></script>
@@ -313,5 +398,57 @@
     <!-- Page level plugins -->
     <script th:src="@{/admin/vendor/datatables/jquery.dataTables.min.js}"></script>
     <script th:src="@{/admin/vendor/datatables/dataTables.bootstrap4.min.js}"></script>
+
+    <!-- Custom script for POS -->
+    <script>
+      $(document).ready(function () {
+        // Update total price and hidden fields when service is selected in Add Transaction modal
+        $("#serviceSelect").on("change", function () {
+          var selectedOption = $(this).find("option:selected");
+          var price = selectedOption.data("price");
+          var serviceName = selectedOption.data("name");
+          if (price) {
+            $("#totalPrice").val(price);
+            $("#serviceName").val(serviceName);
+          } else {
+            $("#totalPrice").val("");
+            $("#serviceName").val("");
+          }
+        });
+
+        // Update hidden field when kapster is selected
+        $("#kapsterSelect").on("change", function () {
+          var selectedOption = $(this).find("option:selected");
+          var kapsterName = selectedOption.data("name");
+          $("#kapsterName").val(kapsterName);
+        });
+
+        // Update total price when service is selected in Edit Transaction modal
+        $("#editServiceSelect").on("change", function () {
+          var selectedOption = $(this).find("option:selected");
+          var price = selectedOption.data("price");
+          if (price) {
+            $("#editTotalPrice").val(price);
+          } else {
+            $("#editTotalPrice").val("");
+          }
+        });
+      });
+
+      // Function to update price in edit modal
+      function updateEditPrice(selectElement) {
+        var selectedOption = selectElement.options[selectElement.selectedIndex];
+        var price = selectedOption.getAttribute('data-price');
+        var serviceName = selectedOption.getAttribute('data-name');
+        var priceInput = selectElement.closest('.modal-body').querySelector('input[name="totalPrice"]');
+        var nameInput = selectElement.closest('.modal-body').querySelector('input[name="serviceName"]');
+        if (priceInput && price) {
+          priceInput.value = price;
+        }
+        if (nameInput && serviceName) {
+          nameInput.value = serviceName;
+        }
+      }
+    </script>
   </body>
 </html>

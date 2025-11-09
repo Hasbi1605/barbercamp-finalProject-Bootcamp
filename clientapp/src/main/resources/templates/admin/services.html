@@ -140,7 +140,8 @@
                         <td th:text="${service.name}"></td>
                         <td th:text="${service.description}"></td>
                         <td th:text="${service.durationMinutes}"></td>
-                        <td th:text="${service.price}"></td>
+                        <!-- <td th:text="${service.price}"></td> -->
+                        <td th:text="'Rp ' + ${#numbers.formatDecimal(service.price, 0, 'COMMA', 0, 'POINT')}"></td>
                         <td>
                           <button class="btn btn-sm btn-warning" data-toggle="modal" th:data-target="'#editServiceModal' + ${service.id}">Edit</button>
                           <form th:action="@{'/admin/services/delete/' + ${service.id}}" method="get" style="display: inline-block">
