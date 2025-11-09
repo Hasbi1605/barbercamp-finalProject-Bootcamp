@@ -12,8 +12,7 @@ import java.util.Optional;
 class LoginRequest {
     private String email;
     private String password;
-    
-    // Getter
+
     public String getEmail() { return email; }
     public String getPassword() { return password; }
 }

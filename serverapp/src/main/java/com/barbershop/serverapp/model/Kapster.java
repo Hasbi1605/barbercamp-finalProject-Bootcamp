@@ -19,7 +19,7 @@ public class Kapster {
     private String phone;
 
     @Column(nullable = false)
-    private String status; // ACTIVE / INACTIVE
+    private String status;
 
     public Kapster() {}
 
