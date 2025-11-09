@@ -28,10 +28,10 @@ public class HomeController {
         return "public/contact";
     }
 
-    @GetMapping("/booking")
-    public String showBookingPage() {
-        return "public/booking";
-    }
+    // @GetMapping("/booking")
+    // public String showBookingPage() {
+    //     return "public/booking";
+    // }
     
     // @GetMapping("/login")
     // public String showLoginPage() {

@@ -44,7 +44,7 @@
           >
         </li>
 
-         <!-- Nav Item - Reservations -->
+        <!-- Nav Item - Reservations -->
         <li class="nav-item active">
           <a class="nav-link" th:href="@{/admin/reservations}">
             <i class="fas fa-calendar-check"></i>
@@ -52,7 +52,7 @@
           >
         </li>
 
-          <!-- Nav Item - Services -->
+        <!-- Nav Item - Services -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/services}">
             <i class="fas fa-concierge-bell"></i>
@@ -60,7 +60,7 @@
           >
         </li>
 
-          <!-- Nav Item - Kapster -->
+        <!-- Nav Item - Kapster -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/kapster}">
             <i class="fas fa-cut"></i>
@@ -68,7 +68,7 @@
           >
         </li>
 
-                <!-- Nav Item - User -->
+        <!-- Nav Item - User -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/users}">
             <i class="fas fa-user"></i>
@@ -94,7 +94,6 @@
         <div class="text-center d-none d-md-inline">
           <button class="rounded-circle border-0" id="sidebarToggle"></button>
         </div>
-
       </ul>
       <!-- End of Sidebar -->
 
@@ -126,7 +125,7 @@
                     Profile
                   </a>
                   <div class="dropdown-divider"></div>
-                  <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                  <a class="dropdown-item" th:href="@{/logout}">
                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                     Logout
                   </a>
@@ -163,37 +162,34 @@
                         <th>Actions</th>
                       </tr>
                     </thead>
-                      <tbody>
+                    <tbody>
                       <tr th:each="reservation : ${reservations}">
-                          <td th:text="${reservation.id}"></td>
-                          <td th:text="${reservation.customerName}"></td>
-                          <td th:text="${reservation.barberName}"></td>
-                          <td th:text="${reservation.serviceName}"></td>
-                          <td th:text="${reservation.reservationDate}"></td>
-                          <td th:text="${reservation.reservationTime}"></td>
-                          <td th:text="${reservation.status}"></td>
-                          <td>
-                              <form th:action="@{'/admin/reservations/accept/' + ${reservation.id}}" method="post" th:if="${reservation.status.name() == 'PENDING'}" style="display:inline-block;">
-                                  <button class="btn btn-success btn-sm">Accept</button>
-                              </form>
-                              <form th:action="@{'/admin/reservations/decline/' + ${reservation.id}}" method="post" th:if="${reservation.status.name() == 'PENDING'}" style="display:inline-block;">
-                                  <button class="btn btn-danger btn-sm">Decline</button>
-                              </form>
-                              <span th:if="${reservation.status.name() != 'PENDING'}" th:text="${reservation.status}"></span>
-                          </td>
-
+                        <td th:text="${reservation.id}"></td>
+                        <td th:text="${reservation.customerName}"></td>
+                        <td th:text="${reservation.barberName}"></td>
+                        <td th:text="${reservation.serviceName}"></td>
+                        <td th:text="${reservation.reservationDate}"></td>
+                        <td th:text="${reservation.reservationTime}"></td>
+                        <td th:text="${reservation.status}"></td>
+                        <td>
+                          <form th:action="@{'/admin/reservations/accept/' + ${reservation.id}}" method="post" th:if="${reservation.status.name() == 'PENDING'}" style="display: inline-block">
+                            <button class="btn btn-success btn-sm">Accept</button>
+                          </form>
+                          <form th:action="@{'/admin/reservations/decline/' + ${reservation.id}}" method="post" th:if="${reservation.status.name() == 'PENDING'}" style="display: inline-block">
+                            <button class="btn btn-danger btn-sm">Decline</button>
+                          </form>
+                          <span th:if="${reservation.status.name() != 'PENDING'}" th:text="${reservation.status}"></span>
+                        </td>
                       </tr>
-                      </tbody>
+                    </tbody>
                   </table>
                 </div>
               </div>
             </div>
-
           </div>
           <!-- /.container-fluid -->
         </div>
         <!-- End of Main Content -->
-
       </div>
       <!-- End of Content Wrapper -->
     </div>
@@ -261,7 +257,7 @@
             </button>
           </div>
           <form id="updateStatusForm">
-            <input type="hidden" id="updateReservationId">
+            <input type="hidden" id="updateReservationId" />
             <div class="modal-body">
               <div class="form-group">
                 <label for="updateStatus">Status</label>
@@ -274,10 +270,10 @@
               </div>
               <div class="alert alert-info">
                 <small>
-                  <strong>Note:</strong><br>
-                  - <strong>Pending:</strong> Waiting for confirmation<br>
-                  - <strong>Confirmed:</strong> Reservation approved<br>
-                  - <strong>Completed:</strong> Service finished<br>
+                  <strong>Note:</strong><br />
+                  - <strong>Pending:</strong> Waiting for confirmation<br />
+                  - <strong>Confirmed:</strong> Reservation approved<br />
+                  - <strong>Completed:</strong> Service finished<br />
                   - <strong>Cancelled:</strong> Reservation cancelled
                 </small>
               </div>
@@ -311,22 +307,7 @@
     </div>
 
     <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
-            <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">×</span>
-            </button>
-          </div>
-          <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
-          <div class="modal-footer">
-            <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-            <a class="btn btn-primary" th:href="@{/admin/login.html}">Logout</a>
-          </div>
-        </div>
-      </div>
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="display: none">
     </div>
 
     <!-- Bootstrap core JavaScript-->
@@ -342,6 +323,5 @@
     <!-- Page level plugins -->
     <script th:src="@{/admin/vendor/datatables/jquery.dataTables.min.js}"></script>
     <script th:src="@{/admin/vendor/datatables/dataTables.bootstrap4.min.js}"></script>
-
   </body>
 </html>

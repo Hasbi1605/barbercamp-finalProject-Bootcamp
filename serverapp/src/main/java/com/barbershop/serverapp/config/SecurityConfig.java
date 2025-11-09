@@ -13,12 +13,11 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable()) // biar Postman bisa kirim request tanpa CSRF token
                 .authorizeHttpRequests(auth -> auth
-                        // semua endpoint terbuka untuk sementara
                         .requestMatchers("/api/**").permitAll()
                         .anyRequest().permitAll())
                 .httpBasic(httpBasic -> {
-                }) // aktifkan basic auth (tapi nggak wajib)
-                .formLogin(form -> form.disable()); // disable form login default
+                })
+                .formLogin(form -> form.disable()); 
 
         return http.build();
     }

@@ -39,7 +39,7 @@
     </div>
     <!-- Spinner End -->
 
-     <!-- Navbar Start -->
+    <!-- Navbar Start -->
     <nav class="navbar navbar-expand-lg bg-secondary navbar-dark sticky-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
       <a th:href="@{/}" class="navbar-brand ms-4 ms-lg-0">
         <h1 class="mb-0 text-primary text-uppercase"><i class="fa fa-cut me-3"></i>BarberCamp</h1>
@@ -80,59 +80,63 @@
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-lg-8 wow fadeIn" data-wow-delay="0.1s">
+            <!-- Flash Messages -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+              <strong>Success!</strong> <span th:text="${successMessage}"></span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+              <strong>Error!</strong> <span th:text="${errorMessage}"></span>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
             <div class="bg-secondary p-5">
               <p class="d-inline-block bg-dark text-primary py-1 px-4">Book Appointment</p>
               <h1 class="text-uppercase mb-4">Make Your Appointment Now!</h1>
               <p class="mb-4">Pesan janji temu Anda sekarang dan dapatkan layanan potong rambut terbaik di Barbershop Sleman. Pilih layanan, tanggal, dan waktu yang sesuai dengan jadwal Anda.</p>
-              <form>
+              <form th:action="@{/booking}" th:object="${reservation}" method="post">
                 <div class="row g-3">
                   <div class="col-md-6">
                     <div class="form-floating">
-                      <input type="text" class="form-control bg-transparent" id="name" placeholder="Your Name" required />
+                      <input type="text" class="form-control bg-transparent" id="name" placeholder="Your Name" th:field="*{customerName}" required />
                       <label for="name">Your Name</label>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="form-floating">
-                      <input type="tel" class="form-control bg-transparent" id="phone" placeholder="Your Phone" required />
+                      <input type="tel" class="form-control bg-transparent" id="phone" placeholder="Your Phone" th:field="*{phone}" required />
                       <label for="phone">Your Phone</label>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="form-floating">
-                      <select class="form-control bg-transparent" id="service" required>
+                      <select class="form-control bg-transparent" id="service" th:field="*{serviceId}" required>
                         <option value="">Select Service</option>
-                        <option value="haircut">Haircut</option>
-                        <option value="shave">Shave</option>
-                        <option value="beard-trim">Beard Trim</option>
-                        <option value="hair-wash">Hair Wash</option>
-                        <option value="styling">Styling</option>
+                        <option th:each="svc : ${services}" th:value="${svc.id}" th:text="${svc.name}"></option>
                       </select>
                       <label for="service">Service</label>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="form-floating">
-                      <select class="form-control bg-transparent" id="kapster" required>
+                      <select class="form-control bg-transparent" id="kapster" th:field="*{barberName}" required>
                         <option value="">Select Kapster</option>
-                        <option value="kapster1">Budi Santoso</option>
-                        <option value="kapster2">Andi Wijaya</option>
-                        <option value="kapster3">Rizki Pratama</option>
-                        <option value="kapster3">Doni Firmansyah</option>
+                        <option th:each="kps : ${kapsters}" th:value="${kps.name}" th:text="${kps.name}"></option>
                       </select>
                       <label for="kapster">Kapster</label>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="form-floating">
-                      <input type="date" class="form-control bg-transparent" id="date" required />
-                      <label for="date">Preferred Date</label>
+                      <input type="date" class="form-control bg-transparent" id="date" th:field="*{reservationDate}" required />
+                      <label for="date">Reservation Date</label>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="form-floating">
-                      <input type="time" class="form-control bg-transparent" id="time" required />
-                      <label for="time">Preferred Time</label>
+                      <input type="time" class="form-control bg-transparent" id="time" th:field="*{reservationTime}" required />
+                      <label for="time">Reservation Time</label>
                     </div>
                   </div>
                   <div class="col-12">
@@ -216,5 +220,24 @@
 
     <!-- Template Javascript -->
     <script th:src="@{/public/js/main.js}"></script>
+
+    <!-- Auto hide flash messages after 5 seconds -->
+    <script>
+      setTimeout(function () {
+        var alerts = document.querySelectorAll(".alert");
+        alerts.forEach(function (alert) {
+          var bsAlert = new bootstrap.Alert(alert);
+          bsAlert.close();
+        });
+      }, 5000);
+
+      // Reset form jika booking berhasil
+      window.onload = function () {
+        var successAlert = document.querySelector(".alert-success");
+        if (successAlert) {
+          document.querySelector("form").reset();
+        }
+      };
+    </script>
   </body>
 </html>

@@ -15,7 +15,7 @@
 
     <!-- Custom styles for this template-->
     <link th:href="@{/admin/css/sb-admin-2.min.css}" rel="stylesheet" />
-    
+
     <!-- DataTables CSS -->
     <link th:href="@{/admin/vendor/datatables/dataTables.bootstrap4.min.css}" rel="stylesheet" />
   </head>
@@ -44,7 +44,7 @@
           >
         </li>
 
-         <!-- Nav Item - Reservations -->
+        <!-- Nav Item - Reservations -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/reservations}">
             <i class="fas fa-calendar-check"></i>
@@ -52,7 +52,7 @@
           >
         </li>
 
-          <!-- Nav Item - Services -->
+        <!-- Nav Item - Services -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/services}">
             <i class="fas fa-concierge-bell"></i>
@@ -60,7 +60,7 @@
           >
         </li>
 
-          <!-- Nav Item - Kapster -->
+        <!-- Nav Item - Kapster -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/kapster}">
             <i class="fas fa-cut"></i>
@@ -68,7 +68,7 @@
           >
         </li>
 
-               <!-- Nav Item - User -->
+        <!-- Nav Item - User -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/users}">
             <i class="fas fa-user"></i>
@@ -79,15 +79,13 @@
         <!-- Heading -->
         <div class="sidebar-heading">Pages</div>
 
-
-            <!-- Nav Item - Switch Public -->
+        <!-- Nav Item - Switch Public -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/public}">
             <i class="fas fa-globe"></i>
             <span>Public</span></a
           >
         </li>
-
 
         <!-- Divider -->
         <hr class="sidebar-divider d-none d-md-block" />
@@ -96,7 +94,6 @@
         <div class="text-center d-none d-md-inline">
           <button class="rounded-circle border-0" id="sidebarToggle"></button>
         </div>
-
       </ul>
       <!-- End of Sidebar -->
 
@@ -128,7 +125,7 @@
                     Profile
                   </a>
                   <div class="dropdown-divider"></div>
-                  <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                  <a class="dropdown-item" th:href="@{/logout}">
                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                     Logout
                   </a>
@@ -171,18 +168,15 @@
                         <th>Actions</th>
                       </tr>
                     </thead>
-                    <tbody id="transactionTableBody">
-                    </tbody>
+                    <tbody id="transactionTableBody"></tbody>
                   </table>
                 </div>
               </div>
             </div>
-
           </div>
           <!-- /.container-fluid -->
         </div>
         <!-- End of Main Content -->
-
       </div>
       <!-- End of Content Wrapper -->
     </div>
@@ -202,7 +196,7 @@
             <div class="modal-body">
               <div class="form-group">
                 <label for="customerName">Customer Name</label>
-                <input type="text" class="form-control" id="customerName" required>
+                <input type="text" class="form-control" id="customerName" required />
               </div>
               <div class="form-group">
                 <label for="serviceSelect">Service</label>
@@ -220,7 +214,7 @@
               </div>
               <div class="form-group">
                 <label for="totalPrice">Total Price</label>
-                <input type="number" class="form-control" id="totalPrice" readonly>
+                <input type="number" class="form-control" id="totalPrice" readonly />
               </div>
             </div>
             <div class="modal-footer">
@@ -243,11 +237,11 @@
             </button>
           </div>
           <form id="editTransactionForm">
-            <input type="hidden" id="editTransactionId">
+            <input type="hidden" id="editTransactionId" />
             <div class="modal-body">
               <div class="form-group">
                 <label for="editCustomerName">Customer Name</label>
-                <input type="text" class="form-control" id="editCustomerName" required>
+                <input type="text" class="form-control" id="editCustomerName" required />
               </div>
               <div class="form-group">
                 <label for="editServiceSelect">Service</label>
@@ -271,7 +265,7 @@
               </div>
               <div class="form-group">
                 <label for="editTotalPrice">Total Price</label>
-                <input type="number" class="form-control" id="editTotalPrice" readonly>
+                <input type="number" class="form-control" id="editTotalPrice" readonly />
               </div>
             </div>
             <div class="modal-footer">
@@ -303,22 +297,7 @@
     </div>
 
     <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
-            <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">×</span>
-            </button>
-          </div>
-          <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
-          <div class="modal-footer">
-            <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-            <a class="btn btn-primary" th:href="@{/admin/login.html}">Logout</a>
-          </div>
-        </div>
-      </div>
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="display: none">
     </div>
 
     <!-- Bootstrap core JavaScript-->

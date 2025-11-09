@@ -11,13 +11,17 @@ import java.time.LocalTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Reservation {
+    
     private Long id;
-    private String customerName;
-    private String barberName;
-    private String serviceName;
+    private String reservationCode;
+    private String phone;
+    private Long serviceId; 
     private LocalDate reservationDate;
     private LocalTime reservationTime;
     private Status status;
+    private String barberName;
+    private String customerName;
+    private String serviceName;
 
     public enum Status {
         PENDING,
@@ -25,4 +29,5 @@ public class Reservation {
         CANCELLED,
         COMPLETED
     }
+    
 }

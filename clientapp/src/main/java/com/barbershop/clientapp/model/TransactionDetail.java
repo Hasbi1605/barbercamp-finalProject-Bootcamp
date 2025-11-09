@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 public class TransactionDetail {
     private Long id;
-    private String itemType; // "PRODUCT" atau "SERVICE"
+    private String itemType;
     private Long itemId;
     private String name;
     private BigDecimal unitPrice;

@@ -3,8 +3,11 @@ package com.barbershop.serverapp.service;
 import com.barbershop.serverapp.model.Reservation;
 import com.barbershop.serverapp.repository.ReservationRepository;
 import org.springframework.stereotype.Service;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 
 @Service
 public class ReservationService {
@@ -25,6 +28,9 @@ public class ReservationService {
     }
 
     public Reservation save(Reservation reservation) {
+        if (reservation.getReservationCode() == null || reservation.getReservationCode().isEmpty()) {
+            reservation.setReservationCode(generateReservationCode());
+        }
         return reservationRepository.save(reservation);
     }
 
@@ -32,5 +38,10 @@ public class ReservationService {
         reservationRepository.deleteById(id);
     }
 
+    private String generateReservationCode() {)
+        String datePart = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
+        String randomPart = String.format("%04d", new Random().nextInt(10000));
+        return "RSV-" + datePart + "-" + randomPart;
+    }
 
 }

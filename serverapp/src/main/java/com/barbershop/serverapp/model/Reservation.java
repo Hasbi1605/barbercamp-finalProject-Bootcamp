@@ -12,14 +12,14 @@ public class Reservation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "customer_name", nullable = false)
-    private String customerName;
+    @Column(name = "reservation_code", unique = true)
+    private String reservationCode;
 
-    @Column(name = "barber_name", nullable = false)
-    private String barberName;
+    @Column(name = "phone")
+    private String phone;
 
-    @Column(name = "service_name", nullable = false)
-    private String serviceName;
+    @Column(name = "service_id")
+    private Long serviceId;
 
     @Column(name = "reservation_date", nullable = false)
     private LocalDate reservationDate;
@@ -30,6 +30,15 @@ public class Reservation {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Status status;
+
+    @Column(name = "barber_name", nullable = false)
+    private String barberName;
+
+    @Column(name = "customer_name", nullable = false)
+    private String customerName;
+
+    @Column(name = "service_name", nullable = false)
+    private String serviceName;
 
     public Reservation() {
     }
@@ -53,6 +62,15 @@ public class Reservation {
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+
+    public String getReservationCode() { return reservationCode; }
+    public void setReservationCode(String reservationCode) { this.reservationCode = reservationCode; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public Long getServiceId() { return serviceId; }
+    public void setServiceId(Long serviceId) { this.serviceId = serviceId; }
 
     public String getCustomerName() { return customerName; }
     public void setCustomerName(String customerName) { this.customerName = customerName; }
