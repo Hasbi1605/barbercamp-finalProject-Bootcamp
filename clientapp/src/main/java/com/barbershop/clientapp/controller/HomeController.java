@@ -33,10 +33,10 @@ public class HomeController {
         return "public/booking";
     }
     
-    @GetMapping("/login")
-    public String showLoginPage() {
-        return "public/login";
-    }
+    // @GetMapping("/login")
+    // public String showLoginPage() {
+    //     return "public/login";
+    // }
 
   // HALAMAN ADMIN
 
@@ -45,10 +45,10 @@ public class HomeController {
         return "admin/index";
     }
 
-    @GetMapping("/admin/login")
-    public String showAdminLogin() {
-        return "admin/login"; 
-    }
+    // @GetMapping("/admin/login")
+    // public String showAdminLogin() {
+    //     return "admin/login"; 
+    // }
 
     @GetMapping("/admin/public")
     public String showPublicPage () {

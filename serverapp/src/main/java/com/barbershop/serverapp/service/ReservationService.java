@@ -3,7 +3,6 @@ package com.barbershop.serverapp.service;
 import com.barbershop.serverapp.model.Reservation;
 import com.barbershop.serverapp.repository.ReservationRepository;
 import org.springframework.stereotype.Service;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
