@@ -20,11 +20,9 @@
 
 ### **`Design & Documentation:`**
 
-_(silahkan edit sesuai kebutuhan, ex:)_
-
 - [Slide of Presentation](https://www.canva.com/design/DAG3waJAyRg/YM_JKDI-ZIMoqZDxY2y4-g/edit?utm_content=DAG3waJAyRg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
-- [BPMN - Draw IO]([https://drive.google.com/file/d/1YAazbb8bVtMJ5cOzCznryPKW07W67yZB/view?usp=sharing])
-- [Entity Relational Diagram - Draw IO](#)
+- [BPMN - Draw IO](https://drive.google.com/file/d/1YAazbb8bVtMJ5cOzCznryPKW07W67yZB/view?usp=sharing)
+- [Entity Relational Diagram - Draw IO](https://drive.google.com/file/d/1rzIGvGS7G8x2mb6kfetrO8E9DBa0uu0T/view?usp=sharing)
 - [Data Dummy - Google Sheet](https://docs.google.com/spreadsheets/d/1yA0unOz6nq-DYP4M16NlKXwDHaYY52XEIwYiwZcfTyk/edit?usp=sharing)
 - [Progress of Project - Google Sheet](https://docs.google.com/spreadsheets/d/1JnMDdj1NL4yE8rjvutPUmlUgwHQNR3gxM8GOFyEnel8/edit?usp=sharing)
 
@@ -32,7 +30,120 @@ _(silahkan edit sesuai kebutuhan, ex:)_
 
 ### **`Screenshot:`**
 
-- Dashboard (Example)
+### **Client Side**
+
+#### Home
+![Home](materials/images/home1.png)
+![Home](materials/images/home2.png)
+![Home](materials/images/home3.png)
+![Home](materials/images/home4.png)
+![Home](materials/images/home5.png)
+![Home](materials/images/home6.png)
+![Home](materials/images/home7.png)
+![Home](materials/images/home8.png)
+
+---
+
+#### About
+![About](materials/images/about1.png)
+![About](materials/images/about2.png)
+![About](materials/images/about3.png)
+
+---
+
+#### Service
+![Services](materials/images/service.png)
+
+---
+
+#### Contact
+![Contact](materials/images/contact1.png)
+![Contact](materials/images/contact2.png)
+
+---
+
+#### Login
+![Login](materials/images/login.png)
+
+---
+
+#### Appointment / Booking
+![Booking](materials/images/booking1.png)
+![Booking](materials/images/booking2.png)
+- Form Input Booking  
+  ![Input Booking](materials/images/bookinginput1.png)
+  ![Input Booking](materials/images/bookinginput2.png)
+  ![Input Booking](materials/images/bookinginput3.png)
+- Booking Berhasil  
+  ![Booking Success](materials/images/bookinginput4.png)
+
+---
+
+### **Admin Side**
+
+#### Point of Sale (Transaksi)
+![POS Transaction](materials/images/pos.png)
+
+- Edit Transaksi  
+  ![POS Edit 1](materials/images/posedit1.png)  
+  ![POS Edit 2](materials/images/posedit2.png)  
+  ![POS Edit 3](materials/images/posedit3.png)
+
+---
+
+#### Reservasi
+![Reservation Management](materials/images/reservation.png)
+
+- Decline Reservation  
+  ![Decline Reservation 1](materials/images/reservationdecline1.png)
+- Success Decline Reservation  
+  ![Decline Reservation 2](materials/images/reservationdecline2.png)
+
+---
+
+#### Services
+
+- Tambah Service  
+  ![Add Service](materials/images/serviceadd1.png)
+  ![Add Service](materials/images/serviceadd2.png)
+  ![Add Service](materials/images/serviceadd3.png)
+- Edit Service  
+  ![Edit Service](materials/images/serviceedit1.png)
+  ![Edit Service](materials/images/serviceedit2.png)
+- Hapus Service  
+  ![Delete Service](materials/images/servicedelete1.png)
+  ![Delete Service](materials/images/servicedelete2.png)
+
+---
+
+#### Kapster 
+![Kapster Management](materials/images/kapster1.png)
+
+- Tambah Kapster  
+  ![Add Kapster](materials/images/kapsteradd1.png)
+  ![Add Kapster](materials/images/kapsteradd2.png)
+  ![Add Kapster](materials/images/kapsteradd3.png)
+- Edit Kapster  
+  ![Edit Kapster](materials/images/kapsteredit1.png)
+  ![Edit Kapster](materials/images/kapsteredit2.png)
+  ![Edit Kapster](materials/images/kapsteredit3.png)
+- Hapus Kapster  
+  ![Delete Kapster](materials/images/kapsterdelete.png)
+
+---
+
+#### User Management 
+![User Management](materials/images/user.png)
+
+- Tambah User  
+  ![Add User](materials/images/useradd1.png)
+  ![Add User](materials/images/useradd2.png)
+  ![Add User](materials/images/useradd3.png)
+- Edit User  
+  ![Edit User](materials/images/useredit1.png)
+  ![Edit User](materials/images/useredit2.png)
+- Hapus User  
+  ![Delete User](materials/images/userdelete.png)
 
 ---
 
