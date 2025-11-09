@@ -1,10 +1,24 @@
 package com.barbershop.clientapp.controller;
 
+import com.barbershop.clientapp.service.ServiceService;
+import com.barbershop.clientapp.service.KapsterService;
+import com.barbershop.clientapp.service.TransactionService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class HomeController {
+
+    @Autowired
+    private ServiceService serviceService;
+    
+    @Autowired
+    private KapsterService kapsterService;
+    
+    @Autowired
+    private TransactionService transactionService;
 
     // HALAMAN PUBLIK
     
@@ -41,7 +55,10 @@ public class HomeController {
   // HALAMAN ADMIN
 
     @GetMapping("/admin")
-    public String showPOS() {
+    public String showPOS(Model model) {
+        model.addAttribute("services", serviceService.getAll());
+        model.addAttribute("kapsters", kapsterService.getAll());
+        model.addAttribute("transactions", transactionService.getAll());
         return "admin/index";
     }
 

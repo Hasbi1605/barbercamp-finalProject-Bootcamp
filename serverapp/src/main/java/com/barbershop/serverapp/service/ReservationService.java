@@ -38,7 +38,7 @@ public class ReservationService {
         reservationRepository.deleteById(id);
     }
 
-    private String generateReservationCode() {)
+    private String generateReservationCode() {
         String datePart = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
         String randomPart = String.format("%04d", new Random().nextInt(10000));
         return "RSV-" + datePart + "-" + randomPart;

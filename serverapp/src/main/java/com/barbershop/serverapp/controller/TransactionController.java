@@ -1,6 +1,6 @@
 package com.barbershop.serverapp.controller;
 
-import com.barbershop.serverapp.model.Transaction;
+import com.barbershop.serverapp.model.POSTransaction;
 import com.barbershop.serverapp.service.TransactionService;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -16,29 +16,28 @@ public class TransactionController {
         this.transactionService = transactionService;
     }
 
-    @GetMapping
-    public List<Transaction> getAll() {
-        return transactionService.getAll();
+    @GetMapping("/pos")
+    public List<POSTransaction> getAllPOS() {
+        return transactionService.getAllPOS();
     }
 
-    @GetMapping("/{id}")
-    public Transaction getById(@PathVariable Long id) {
-        return transactionService.getById(id);
+    @GetMapping("/pos/{id}")
+    public POSTransaction getByIdPOS(@PathVariable Long id) {
+        return transactionService.getByIdPOS(id);
     }
 
-    @PostMapping
-    public Transaction create(@RequestBody Transaction transaction) {
-        return transactionService.save(transaction);
+    @PostMapping("/pos")
+    public POSTransaction createPOS(@RequestBody POSTransaction transaction) {
+        return transactionService.savePOS(transaction);
     }
 
-    @PutMapping("/{id}")
-    public Transaction update(@PathVariable Long id, @RequestBody Transaction transaction) {
-        transaction.setId(id);
-        return transactionService.save(transaction);
+    @PutMapping("/pos/{id}")
+    public POSTransaction updatePOS(@PathVariable Long id, @RequestBody POSTransaction transaction) {
+        return transactionService.updatePOS(id, transaction);
     }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        transactionService.delete(id);
+    @DeleteMapping("/pos/{id}")
+    public void deletePOS(@PathVariable Long id) {
+        transactionService.deletePOS(id);
     }
 }

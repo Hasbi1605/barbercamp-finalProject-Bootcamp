@@ -1,33 +1,48 @@
 package com.barbershop.serverapp.service;
 
-import com.barbershop.serverapp.model.Transaction;
-import com.barbershop.serverapp.repository.TransactionRepository;
+import com.barbershop.serverapp.model.POSTransaction;
+import com.barbershop.serverapp.repository.POSTransactionRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
 public class TransactionService {
 
-    private final TransactionRepository transactionRepository;
+    private final POSTransactionRepository posTransactionRepository;
 
-    public TransactionService(TransactionRepository transactionRepository) {
-        this.transactionRepository = transactionRepository;
+    public TransactionService(POSTransactionRepository posTransactionRepository) {
+        this.posTransactionRepository = posTransactionRepository;
     }
 
-    public List<Transaction> getAll() {
-        return transactionRepository.findAll();
+    public List<POSTransaction> getAllPOS() {
+        return posTransactionRepository.findAll();
     }
 
-    public Transaction getById(Long id) {
-        return transactionRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Transaction not found"));
+    public POSTransaction getByIdPOS(Long id) {
+        return posTransactionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("POS Transaction not found"));
     }
 
-    public Transaction save(Transaction transaction) {
-        return transactionRepository.save(transaction);
+    public POSTransaction savePOS(POSTransaction transaction) {
+        return posTransactionRepository.save(transaction);
     }
 
-    public void delete(Long id) {
-        transactionRepository.deleteById(id);
+    public POSTransaction updatePOS(Long id, POSTransaction transaction) {
+        POSTransaction existing = posTransactionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("POS Transaction not found"));
+        
+        existing.setCustomerName(transaction.getCustomerName());
+        existing.setServiceName(transaction.getServiceName());
+        existing.setServiceId(transaction.getServiceId());
+        existing.setKapsterName(transaction.getKapsterName());
+        existing.setKapsterId(transaction.getKapsterId());
+        existing.setTotalPrice(transaction.getTotalPrice());
+        existing.setStatus(transaction.getStatus());
+        
+        return posTransactionRepository.save(existing);
+    }
+
+    public void deletePOS(Long id) {
+        posTransactionRepository.deleteById(id);
     }
 }
