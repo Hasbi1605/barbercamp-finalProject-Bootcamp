@@ -26,4 +26,4 @@ app:
     expiration-ms: 86400000 # 1 hari (24 jam)
 
 server:
-  port: 9000
+  port: 9001
