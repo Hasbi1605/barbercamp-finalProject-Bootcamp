@@ -31,10 +31,14 @@ public class UserService {
     public User update(Long id, User user) {
         User existingUser = getById(id);
         existingUser.setUsername(user.getUsername());
-        existingUser.setPassword(user.getPassword());
         existingUser.setFullName(user.getFullName());
         existingUser.setEmail(user.getEmail());
         existingUser.setRole(user.getRole());
+
+        if (user.getPassword() != null && !user.getPassword().isEmpty()) {
+            existingUser.setPassword(user.getPassword());
+        }
+
         return userRepository.save(existingUser);
     }
 

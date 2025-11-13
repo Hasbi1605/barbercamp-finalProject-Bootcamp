@@ -8,7 +8,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const passwordInput = form.querySelector('input[name="password"]');
         const roleSelect = form.querySelector('select[name="role"]');
 
-
         [usernameInput, emailInput, fullNameInput, passwordInput, roleSelect].forEach(el => {
             if (!el) return;
             el.addEventListener("input", () => el.classList.remove("is-invalid"));
@@ -22,14 +21,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (el) el.classList.remove("is-invalid");
             });
 
-
             if (!usernameInput.value.trim()) {
                 usernameInput.classList.add("is-invalid");
                 isValid = false;
                 const feedback = usernameInput.parentElement.querySelector(".invalid-feedback");
                 if (feedback) feedback.textContent = "Username wajib diisi";
             }
-
 
             const emailPattern = /^[a-zA-Z0-9._%+-]+@barbershop\.com$/;
             if (!emailInput.value.trim() || !emailPattern.test(emailInput.value.trim())) {
@@ -46,7 +43,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (feedback) feedback.textContent = "Nama lengkap wajib diisi";
             }
 
-
             if (passwordInput) {
                 const isAddForm = form.closest('#addUserModal') !== null;
                 if (isAddForm && !passwordInput.value.trim()) {
@@ -56,7 +52,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     if (feedback) feedback.textContent = "Password wajib diisi";
                 }
             }
-
 
             if (!roleSelect.value.trim()) {
                 roleSelect.classList.add("is-invalid");
@@ -68,11 +63,13 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!isValid) {
                 event.preventDefault();
                 event.stopPropagation();
-
-
                 const firstInvalid = form.querySelector(".is-invalid");
                 if (firstInvalid) firstInvalid.focus();
             } else {
+                const isEditForm = form.closest('[id^="editUserModal"]') !== null;
+                if (isEditForm && passwordInput && !passwordInput.value.trim()) {
+                    passwordInput.value = null;
+                }
 
                 form.classList.add("was-validated");
             }
