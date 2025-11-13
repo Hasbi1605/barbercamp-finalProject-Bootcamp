@@ -16,7 +16,6 @@ public class ServiceController {
 
     @GetMapping
     public String index(Model model) {
-        // Ambil semua service dari backend dan kirim ke template
         model.addAttribute("services", serviceService.getAll());
         return "admin/services";
     }
