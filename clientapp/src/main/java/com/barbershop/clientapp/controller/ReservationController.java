@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -48,14 +49,16 @@ public class ReservationController {
         return "admin/detail-reservation";
     }
     @PostMapping("/accept/{id}")
-    public String accept(@PathVariable Long id) {
+    public String accept(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         reservationService.updateStatus(id, Reservation.Status.CONFIRMED);
+        redirectAttributes.addFlashAttribute("successMessage", "Reservation has been successfully confirmed!");
         return "redirect:/admin/reservations";
     }
 
     @PostMapping("/decline/{id}")
-    public String decline(@PathVariable Long id) {
+    public String decline(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         reservationService.updateStatus(id, Reservation.Status.CANCELLED);
+        redirectAttributes.addFlashAttribute("successMessage", "Reservation has been successfully canceled!");
         return "redirect:/admin/reservations";
     }
 
