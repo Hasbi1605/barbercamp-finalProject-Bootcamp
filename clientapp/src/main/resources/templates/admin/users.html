@@ -21,62 +21,76 @@
   </head>
 
   <body id="page-top">
+    <!-- Page Wrapper -->
     <div id="wrapper">
       <!-- Sidebar -->
       <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
         <!-- Sidebar - Brand -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center" th:href="@{/admin}">
-          <div class="sidebar-brand-icon rotate-n-15"><i class="fas fa-home"></i></div>
+          <div class="sidebar-brand-icon rotate-n-15">
+            <i class="fas fa-home"></i>
+          </div>
           <div class="sidebar-brand-text mx-3">BC Admin</div>
         </a>
 
+        <!-- Divider -->
         <hr class="sidebar-divider my-0" />
 
-        <li class="nav-item">
+        <!-- Nav Item - POS -->
+        <li class="nav-item active">
           <a class="nav-link" th:href="@{/admin}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
-            <span>Point Of Sale (POS)</span>
-          </a>
+            <span>Point Of Sale (POS)</span></a
+          >
         </li>
 
+        <!-- Nav Item - Reservations -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/reservations}">
             <i class="fas fa-calendar-check"></i>
-            <span>Reservations</span>
-          </a>
+            <span>Reservations</span></a
+          >
         </li>
 
+        <!-- Nav Item - Services -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/services}">
             <i class="fas fa-concierge-bell"></i>
-            <span>Services</span>
-          </a>
+            <span>Services</span></a
+          >
         </li>
 
+        <!-- Nav Item - Kapster -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/kapster}">
             <i class="fas fa-cut"></i>
-            <span>Kapster</span>
-          </a>
+            <span>Kapster</span></a
+          >
         </li>
 
-        <li class="nav-item active">
+        <!-- Nav Item - User -->
+        <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/users}">
             <i class="fas fa-user"></i>
-            <span>User</span>
-          </a>
+            <span>User</span></a
+          >
         </li>
 
+        <!-- Heading -->
         <div class="sidebar-heading">Pages</div>
 
+        <!-- Nav Item - Switch Public -->
         <li class="nav-item">
           <a class="nav-link" th:href="@{/admin/public}">
             <i class="fas fa-globe"></i>
-            <span>Public</span>
-          </a>
+            <span>Public</span></a
+          >
         </li>
 
+        <!-- Divider -->
         <hr class="sidebar-divider d-none d-md-block" />
+
+        <!-- Sidebar Toggler (Sidebar) -->
         <div class="text-center d-none d-md-inline">
           <button class="rounded-circle border-0" id="sidebarToggle"></button>
         </div>
@@ -89,20 +103,24 @@
         <div id="content">
           <!-- Topbar -->
           <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+            <!-- Sidebar Toggle (Topbar) -->
             <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
               <i class="fa fa-bars"></i>
             </button>
 
+            <!-- Topbar Navbar -->
             <ul class="navbar-nav ml-auto">
               <div class="topbar-divider d-none d-sm-block"></div>
 
+              <!-- Nav Item - User Information -->
               <li class="nav-item dropdown no-arrow">
                 <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                   <span class="mr-2 d-none d-lg-inline text-gray-600 small">Admin</span>
                   <img class="img-profile rounded-circle" th:src="@{/admin/img/undraw_profile.svg}" />
                 </a>
+                <!-- Dropdown - User Information -->
                 <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
-                  <a class="dropdown-item" href="#">
+                  <a class="dropdown-item" th:href="@{/admin/profile}">
                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                     Profile
                   </a>
