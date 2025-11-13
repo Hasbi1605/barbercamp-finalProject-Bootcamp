@@ -31,12 +31,15 @@ public class POSTransaction {
     private BigDecimal totalPrice;
 
     @Column(name = "date", nullable = false)
-    private LocalDateTime date = LocalDateTime.now();
+    private LocalDateTime date;
 
     @Column(name = "status", nullable = false)
-    private String status = "COMPLETED";
+    private String status;
 
-    public POSTransaction() {}
+    public POSTransaction() {
+        this.date = LocalDateTime.now();
+        this.status = "COMPLETED";
+    }
 
     public POSTransaction(String customerName, String serviceName, Long serviceId,String kapsterName, Long kapsterId, BigDecimal totalPrice, String status) {
         this.customerName = customerName;

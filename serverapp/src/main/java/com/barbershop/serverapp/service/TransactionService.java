@@ -24,6 +24,13 @@ public class TransactionService {
     }
 
     public POSTransaction savePOS(POSTransaction transaction) {
+        // Set default values if not provided
+        if (transaction.getDate() == null) {
+            transaction.setDate(java.time.LocalDateTime.now());
+        }
+        if (transaction.getStatus() == null || transaction.getStatus().isEmpty()) {
+            transaction.setStatus("COMPLETED");
+        }
         return posTransactionRepository.save(transaction);
     }
 
