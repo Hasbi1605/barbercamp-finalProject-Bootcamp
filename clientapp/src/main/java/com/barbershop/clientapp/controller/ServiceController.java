@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @AllArgsConstructor
@@ -21,20 +22,23 @@ public class ServiceController {
     }
 
     @PostMapping
-    public String create(@ModelAttribute ServiceEntity service) {
+    public String create(@ModelAttribute ServiceEntity service, RedirectAttributes redirectAttributes) {
         serviceService.create(service);
+        redirectAttributes.addFlashAttribute("successMessage", "Service added successfully!");
         return "redirect:/admin/services";
     }
 
     @PostMapping("/update/{id}")
-    public String update(@PathVariable Long id, @ModelAttribute ServiceEntity service) {
+    public String update(@PathVariable Long id, @ModelAttribute ServiceEntity service, RedirectAttributes redirectAttributes) {
         serviceService.update(id, service);
+        redirectAttributes.addFlashAttribute("successMessage", "Service updated successfully!");
         return "redirect:/admin/services";
     }
 
     @GetMapping("/delete/{id}")
-    public String delete(@PathVariable Long id) {
+    public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         serviceService.delete(id);
+        redirectAttributes.addFlashAttribute("deleteMessage", "Sevice deleted successfully!");
         return "redirect:/admin/services";
     }
 
