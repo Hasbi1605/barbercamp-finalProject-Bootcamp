@@ -5,6 +5,7 @@ import com.barbershop.clientapp.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -26,20 +27,23 @@ public class UserController {
     }
 
     @PostMapping
-    public String create(@ModelAttribute User user) {
+    public String create(@ModelAttribute User user, RedirectAttributes redirectAttributes) {
         userService.create(user);
+        redirectAttributes.addFlashAttribute("successMessage", "User added successfully!");
         return "redirect:/admin/users";
     }
 
     @PostMapping("/edit/{id}")
-    public String update(@PathVariable Long id, @ModelAttribute User user) {
+    public String update(@PathVariable Long id, @ModelAttribute User user, RedirectAttributes redirectAttributes) {
         userService.update(id, user);
+        redirectAttributes.addFlashAttribute("successMessage", "User updated successfully!");
         return "redirect:/admin/users";
     }
 
     @GetMapping("/delete/{id}")
-    public String delete(@PathVariable Long id) {
+    public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         userService.delete(id);
+        redirectAttributes.addFlashAttribute("deleteMessage", "User deleted successfully!");
         return "redirect:/admin/users";
     }
 
