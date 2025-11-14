@@ -25,6 +25,7 @@
 - [Entity Relational Diagram - Draw IO](https://drive.google.com/file/d/1mYqOCoKVw5Wk3EJzKGiln5nm_N_cYGFQ/view?usp=sharing)
 - [Data Dummy - Google Sheet](https://docs.google.com/spreadsheets/d/1yA0unOz6nq-DYP4M16NlKXwDHaYY52XEIwYiwZcfTyk/edit?usp=sharing)
 - [Progress of Project - Google Sheet](https://docs.google.com/spreadsheets/d/1JnMDdj1NL4yE8rjvutPUmlUgwHQNR3gxM8GOFyEnel8/edit?usp=sharing)
+- [Revision and Update Feature](https://youtu.be/qESgPs9ILDI)
 
 ---
 
@@ -32,7 +33,7 @@
 
 ### **Client Side**
 
-#### Home
+#### Hom'
 ![Home](materials/images/home1.png)
 ![Home](materials/images/home2.png)
 ![Home](materials/images/home3.png)
@@ -145,6 +146,10 @@
 - Hapus User  
   ![Delete User](materials/images/userdelete.png)
 
+---
+
+#### Profile Information
+![](materials/images/Profile.png)
 ---
 
 ### **`Ketentuan Implementasi Repository:`**
