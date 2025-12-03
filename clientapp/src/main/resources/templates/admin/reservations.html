@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
+  <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -15,192 +15,212 @@
 
     <!-- Styles -->
     <link th:href="@{/admin/css/sb-admin-2.min.css}" rel="stylesheet" />
+    <link th:href="@{/admin/css/custom-admin.css}" rel="stylesheet" />
     <link th:href="@{/admin/vendor/datatables/dataTables.bootstrap4.min.css}" rel="stylesheet" />
-</head>
-<body id="page-top">
-<div id="wrapper">
-    <!-- Sidebar -->
-    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+  </head>
+  <body id="page-top">
+    <div id="wrapper">
+      <!-- Sidebar -->
+      <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
         <!-- Sidebar - Brand -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center" th:href="@{/admin}">
-            <div class="sidebar-brand-icon rotate-n-15">
-                <i class="fas fa-home"></i>
-            </div>
-            <div class="sidebar-brand-text mx-3">BC Admin</div>
+          <div class="sidebar-brand-icon rotate-n-15">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="sidebar-brand-text mx-3">BC Admin</div>
         </a>
 
         <hr class="sidebar-divider my-0" />
 
         <li class="nav-item">
-            <a class="nav-link" th:href="@{/admin}">
-                <i class="fas fa-fw fa-tachometer-alt"></i>
-                <span>Point Of Sale (POS)</span>
-            </a>
+          <a class="nav-link" th:href="@{/admin}">
+            <i class="fas fa-fw fa-tachometer-alt"></i>
+            <span>Point Of Sale (POS)</span>
+          </a>
         </li>
 
         <li class="nav-item active">
-            <a class="nav-link" th:href="@{/admin/reservations}">
-                <i class="fas fa-calendar-check"></i>
-                <span>Reservations</span>
-            </a>
+          <a class="nav-link" th:href="@{/admin/reservations}">
+            <i class="fas fa-calendar-check"></i>
+            <span>Reservations</span>
+          </a>
         </li>
 
         <li class="nav-item">
-            <a class="nav-link" th:href="@{/admin/services}">
-                <i class="fas fa-concierge-bell"></i>
-                <span>Services</span>
-            </a>
+          <a class="nav-link" th:href="@{/admin/services}">
+            <i class="fas fa-concierge-bell"></i>
+            <span>Services</span>
+          </a>
         </li>
 
         <li class="nav-item">
-            <a class="nav-link" th:href="@{/admin/kapster}">
-                <i class="fas fa-cut"></i>
-                <span>Kapster</span>
-            </a>
+          <a class="nav-link" th:href="@{/admin/kapster}">
+            <i class="fas fa-cut"></i>
+            <span>Kapster</span>
+          </a>
         </li>
 
         <li class="nav-item">
-            <a class="nav-link" th:href="@{/admin/users}">
-                <i class="fas fa-user"></i>
-                <span>User</span>
-            </a>
+          <a class="nav-link" th:href="@{/admin/users}">
+            <i class="fas fa-user"></i>
+            <span>User</span>
+          </a>
         </li>
 
         <div class="sidebar-heading">Pages</div>
 
         <li class="nav-item">
-            <a class="nav-link" th:href="@{/admin/public}">
-                <i class="fas fa-globe"></i>
-                <span>Public</span>
-            </a>
+          <a class="nav-link" th:href="@{/admin/public}">
+            <i class="fas fa-globe"></i>
+            <span>Public</span>
+          </a>
         </li>
 
         <hr class="sidebar-divider d-none d-md-block" />
         <div class="text-center d-none d-md-inline">
-            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+          <button class="rounded-circle border-0" id="sidebarToggle"></button>
         </div>
-    </ul>
-    <!-- End of Sidebar -->
+      </ul>
+      <!-- End of Sidebar -->
 
-    <div id="content-wrapper" class="d-flex flex-column">
+      <div id="content-wrapper" class="d-flex flex-column">
         <div id="content">
-            <!-- Topbar -->
-            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
-                <!-- Sidebar Toggle -->
-                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
-                    <i class="fa fa-bars"></i>
-                </button>
+          <!-- Topbar -->
+          <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+            <!-- Sidebar Toggle -->
+            <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+              <i class="fa fa-bars"></i>
+            </button>
 
-                <ul class="navbar-nav ml-auto">
-                    <div class="topbar-divider d-none d-sm-block"></div>
-                    <li class="nav-item dropdown no-arrow">
-                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
-                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">Admin</span>
-                            <img class="img-profile rounded-circle" th:src="@{/admin/img/undraw_profile.svg}" />
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
-                            <a class="dropdown-item" th:href="@{/admin/profile}">
-                                <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>Profile
-                            </a>
-                            <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" th:href="@{/logout}">
-                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>Logout
-                            </a>
-                        </div>
-                    </li>
-                </ul>
-            </nav>
-            <!-- End Topbar -->
-
-            <div class="container-fluid">
-                <!-- AJAX Alert Container -->
-                <div id="alert-container"></div>
-
-                <!-- Server-rendered alerts -->
-                <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show mt-2" role="alert">
-                    <i class="fas fa-check-circle"></i>
-                    <span th:text="${successMessage}"></span>
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+            <ul class="navbar-nav ml-auto">
+              <div class="topbar-divider d-none d-sm-block"></div>
+              <li class="nav-item dropdown no-arrow">
+                <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown">
+                  <span class="mr-2 d-none d-lg-inline text-gray-600 small">Admin</span>
+                  <img class="img-profile rounded-circle" th:src="@{/admin/img/undraw_profile.svg}" />
+                </a>
+                <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
+                  <a class="dropdown-item" th:href="@{/admin/profile}"> <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>Profile </a>
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item" th:href="@{/logout}"> <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>Logout </a>
                 </div>
+              </li>
+            </ul>
+          </nav>
+          <!-- End Topbar -->
 
-                <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <span th:text="${errorMessage}"></span>
-                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
+          <div class="container-fluid">
+            <!-- AJAX Alert Container -->
+            <div id="alert-container"></div>
 
-                <!-- Page Heading -->
-                <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                    <h1 class="h3 mb-0 text-gray-800">Customer Reservations</h1>
-                </div>
-
-                <!-- Reservations Table -->
-                <div class="card shadow mb-4">
-                    <div class="card-header py-3">
-                        <h6 class="m-0 font-weight-bold text-primary">Reservation List</h6>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
-                                <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Customer Name</th>
-                                    <th>Kapster Name</th>
-                                    <th>Service</th>
-                                    <th>Date</th>
-                                    <th>Time</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr th:each="reservation : ${reservations}">
-                                    <td th:text="${reservation.id}"></td>
-                                    <td th:text="${reservation.customerName}"></td>
-                                    <td th:text="${reservation.barberName}"></td>
-                                    <td th:text="${reservation.serviceName}"></td>
-                                    <td th:text="${reservation.reservationDate}"></td>
-                                    <td th:text="${reservation.reservationTime}"></td>
-                                    <td th:text="${reservation.status}"></td>
-                                    <td>
-                                        <form th:action="@{'/admin/reservations/accept/' + ${reservation.id}}" method="post" class="action-form" th:if="${reservation.status.name() == 'PENDING'}" style="display:inline-block">
-                                            <button type="submit" class="btn btn-success btn-sm" data-action="accept">Accept</button>
-                                        </form>
-                                        <form th:action="@{'/admin/reservations/decline/' + ${reservation.id}}" method="post" class="action-form" th:if="${reservation.status.name() == 'PENDING'}" style="display:inline-block">
-                                            <button type="submit" class="btn btn-danger btn-sm" data-action="decline">Decline</button>
-                                        </form>
-                                        <span th:if="${reservation.status.name() != 'PENDING'}" th:text="${reservation.status}"></span>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
+            <!-- Server-rendered alerts -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+              <i class="fas fa-check-circle"></i>
+              <span th:text="${successMessage}"></span>
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
             </div>
-            <!-- /.container-fluid -->
+
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span th:text="${errorMessage}"></span>
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+
+            <!-- Page Heading -->
+            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+              <h1 class="h3 mb-0 text-gray-800">Customer Reservations</h1>
+            </div>
+
+            <!-- Reservations Table -->
+            <div class="card shadow mb-4">
+              <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Reservation List</h6>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Customer Name</th>
+                        <th>Kapster Name</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr th:each="reservation : ${reservations}">
+                        <td th:text="${reservation.id}"></td>
+                        <td th:text="${reservation.customerName}"></td>
+                        <td th:text="${reservation.barberName}"></td>
+                        <td th:text="${reservation.serviceName}"></td>
+                        <td th:text="${reservation.reservationDate}"></td>
+                        <td th:text="${reservation.reservationTime}"></td>
+                        <td th:text="${reservation.status}"></td>
+                        <td>
+                          <form
+                            th:action="@{'/admin/reservations/accept/' + ${reservation.id}}"
+                            method="post"
+                            class="action-form"
+                            th:if="${reservation.status.name() == 'PENDING'}"
+                            style="display: inline-block"
+                            th:data-customer-name="${reservation.customerName}"
+                            th:data-customer-phone="${reservation.phone}"
+                            th:data-service="${reservation.serviceName}"
+                            th:data-kapster="${reservation.barberName}"
+                            th:data-date="${reservation.reservationDate}"
+                            th:data-time="${reservation.reservationTime}"
+                          >
+                            <button type="submit" class="btn btn-success btn-sm" data-action="accept">Accept</button>
+                          </form>
+                          <form
+                            th:action="@{'/admin/reservations/decline/' + ${reservation.id}}"
+                            method="post"
+                            class="action-form"
+                            th:if="${reservation.status.name() == 'PENDING'}"
+                            style="display: inline-block"
+                            th:data-customer-name="${reservation.customerName}"
+                            th:data-customer-phone="${reservation.phone}"
+                            th:data-service="${reservation.serviceName}"
+                            th:data-kapster="${reservation.barberName}"
+                            th:data-date="${reservation.reservationDate}"
+                            th:data-time="${reservation.reservationTime}"
+                          >
+                            <button type="submit" class="btn btn-danger btn-sm" data-action="decline">Decline</button>
+                          </form>
+                          <span th:if="${reservation.status.name() != 'PENDING'}" th:text="${reservation.status}"></span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- /.container-fluid -->
         </div>
         <!-- End Content -->
+      </div>
+      <!-- End Content Wrapper -->
     </div>
-    <!-- End Content Wrapper -->
-</div>
-<!-- End Wrapper -->
+    <!-- End Wrapper -->
 
-<!-- Scripts -->
-<script th:src="@{/admin/vendor/jquery/jquery.min.js}"></script>
-<script th:src="@{/admin/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
-<script th:src="@{/admin/vendor/jquery-easing/jquery.easing.min.js}"></script>
-<script th:src="@{/admin/js/sb-admin-2.min.js}"></script>
-<script th:src="@{/admin/vendor/datatables/jquery.dataTables.min.js}"></script>
-<script th:src="@{/admin/vendor/datatables/dataTables.bootstrap4.min.js}"></script>
+    <!-- Scripts -->
+    <script th:src="@{/admin/vendor/jquery/jquery.min.js}"></script>
+    <script th:src="@{/admin/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/admin/vendor/jquery-easing/jquery.easing.min.js}"></script>
+    <script th:src="@{/admin/js/sb-admin-2.min.js}"></script>
+    <script th:src="@{/admin/vendor/datatables/jquery.dataTables.min.js}"></script>
+    <script th:src="@{/admin/vendor/datatables/dataTables.bootstrap4.min.js}"></script>
 
-<!-- AJAX handler -->
-<script th:src="@{/admin/js/validation/reservations-validation.js}"></script>
-</body>
+    <!-- AJAX handler -->
+    <script th:src="@{/admin/js/validation/reservations-validation.js}"></script>
+  </body>
 </html>

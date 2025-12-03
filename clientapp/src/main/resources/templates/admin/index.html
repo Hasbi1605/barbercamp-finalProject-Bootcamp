@@ -15,6 +15,7 @@
 
     <!-- Custom styles for this template-->
     <link th:href="@{/admin/css/sb-admin-2.min.css}" rel="stylesheet" />
+    <link th:href="@{/admin/css/custom-admin.css}" rel="stylesheet" />
 
     <!-- DataTables CSS -->
     <link th:href="@{/admin/vendor/datatables/dataTables.bootstrap4.min.css}" rel="stylesheet" />
@@ -24,66 +25,66 @@
     <!-- Page Wrapper -->
     <div id="wrapper">
       <!-- Sidebar -->
-        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-            <!-- Sidebar - Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" th:href="@{/admin}">
-                <div class="sidebar-brand-icon rotate-n-15">
-                    <i class="fas fa-home"></i>
-                </div>
-                <div class="sidebar-brand-text mx-3">BC Admin</div>
-            </a>
+      <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+        <!-- Sidebar - Brand -->
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" th:href="@{/admin}">
+          <div class="sidebar-brand-icon rotate-n-15">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="sidebar-brand-text mx-3">BC Admin</div>
+        </a>
 
-            <hr class="sidebar-divider my-0" />
+        <hr class="sidebar-divider my-0" />
 
-            <li class="nav-item active">
-                <a class="nav-link" th:href="@{/admin}">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Point Of Sale (POS)</span>
-                </a>
-            </li>
+        <li class="nav-item active">
+          <a class="nav-link" th:href="@{/admin}">
+            <i class="fas fa-fw fa-tachometer-alt"></i>
+            <span>Point Of Sale (POS)</span>
+          </a>
+        </li>
 
-            <li class="nav-item">
-                <a class="nav-link" th:href="@{/admin/reservations}">
-                    <i class="fas fa-calendar-check"></i>
-                    <span>Reservations</span>
-                </a>
-            </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/admin/reservations}">
+            <i class="fas fa-calendar-check"></i>
+            <span>Reservations</span>
+          </a>
+        </li>
 
-            <li class="nav-item">
-                <a class="nav-link" th:href="@{/admin/services}">
-                    <i class="fas fa-concierge-bell"></i>
-                    <span>Services</span>
-                </a>
-            </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/admin/services}">
+            <i class="fas fa-concierge-bell"></i>
+            <span>Services</span>
+          </a>
+        </li>
 
-            <li class="nav-item">
-                <a class="nav-link" th:href="@{/admin/kapster}">
-                    <i class="fas fa-cut"></i>
-                    <span>Kapster</span>
-                </a>
-            </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/admin/kapster}">
+            <i class="fas fa-cut"></i>
+            <span>Kapster</span>
+          </a>
+        </li>
 
-            <li class="nav-item">
-                <a class="nav-link" th:href="@{/admin/users}">
-                    <i class="fas fa-user"></i>
-                    <span>User</span>
-                </a>
-            </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/admin/users}">
+            <i class="fas fa-user"></i>
+            <span>User</span>
+          </a>
+        </li>
 
-            <div class="sidebar-heading">Pages</div>
+        <div class="sidebar-heading">Pages</div>
 
-            <li class="nav-item">
-                <a class="nav-link" th:href="@{/admin/public}">
-                    <i class="fas fa-globe"></i>
-                    <span>Public</span>
-                </a>
-            </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/admin/public}">
+            <i class="fas fa-globe"></i>
+            <span>Public</span>
+          </a>
+        </li>
 
-            <hr class="sidebar-divider d-none d-md-block" />
-            <div class="text-center d-none d-md-inline">
-                <button class="rounded-circle border-0" id="sidebarToggle"></button>
-            </div>
-        </ul>
+        <hr class="sidebar-divider d-none d-md-block" />
+        <div class="text-center d-none d-md-inline">
+          <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
+      </ul>
       <!-- End of Sidebar -->
 
       <!-- Content Wrapper -->
@@ -126,33 +127,33 @@
 
           <!-- Begin Page Content -->
           <div class="container-fluid">
-              <!-- Alert Section -->
-              <!-- Add / Update -->
-              <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show mt-2" role="alert" data-type="success">
-                  <i class="fas fa-check-circle"></i>
-                  <span th:text="${successMessage}"></span>
-                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                      <span aria-hidden="true">&times;</span>
-                  </button>
-              </div>
+            <!-- Alert Section -->
+            <!-- Add / Update -->
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show mt-2" role="alert" data-type="success">
+              <i class="fas fa-check-circle"></i>
+              <span th:text="${successMessage}"></span>
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
 
-              <!-- Delete -->
-              <div th:if="${deleteMessage}" class="alert alert-success alert-dismissible fade show mt-2" role="alert" data-type="delete">
-                  <i class="fas fa-check-circle"></i>
-                  <span th:text="${deleteMessage}"></span>
-                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                      <span aria-hidden="true">&times;</span>
-                  </button>
-              </div>
+            <!-- Delete -->
+            <div th:if="${deleteMessage}" class="alert alert-success alert-dismissible fade show mt-2" role="alert" data-type="delete">
+              <i class="fas fa-check-circle"></i>
+              <span th:text="${deleteMessage}"></span>
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
 
-              <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
-                  <i class="fas fa-exclamation-triangle"></i>
-                  <span th:text="${errorMessage}"></span>
-                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                      <span aria-hidden="true">&times;</span>
-                  </button>
-              </div>
-              <!-- End Alert Section -->
+            <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span th:text="${errorMessage}"></span>
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <!-- End Alert Section -->
 
             <!-- Page Heading -->
             <div class="d-sm-flex align-items-center justify-content-between mb-4">
@@ -224,61 +225,61 @@
 
     <!-- Add Transaction Modal-->
     <div class="modal fade" id="addTransactionModal" tabindex="-1" role="dialog" aria-labelledby="addTransactionModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <form th:action="@{/admin/transactions}" method="post" class="needs-validation" novalidate>
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="addTransactionModalLabel">New Transaction</h5>
-                        <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-                        <!-- Customer Name -->
-                        <div class="form-group">
-                            <label for="customerName">Customer Name</label>
-                            <input type="text" class="form-control" id="customerName" name="customerName" placeholder="Enter customer name" required />
-                            <div class="invalid-feedback">Customer name cannot be empty.</div>
-                        </div>
-
-                        <!-- Service -->
-                        <div class="form-group">
-                            <label for="serviceSelect">Service</label>
-                            <select class="form-control" id="serviceSelect" name="serviceId" required>
-                                <option value="">Select Service</option>
-                                <option th:each="svc : ${services}" th:value="${svc.id}" th:text="${svc.name}" th:attr="data-price=${svc.price},data-name=${svc.name}"></option>
-                            </select>
-                            <input type="hidden" id="serviceName" name="serviceName" />
-                            <div class="invalid-feedback">Please select a service.</div>
-                        </div>
-
-                        <!-- Kapster -->
-                        <div class="form-group">
-                            <label for="kapsterSelect">Kapster</label>
-                            <select class="form-control" id="kapsterSelect" name="kapsterId" required>
-                                <option value="">Select Kapster</option>
-                                <option th:each="kps : ${kapsters}" th:value="${kps.id}" th:text="${kps.name}" th:attr="data-name=${kps.name}"></option>
-                            </select>
-                            <input type="hidden" id="kapsterName" name="kapsterName" />
-                            <div class="invalid-feedback">Please select a kapster.</div>
-                        </div>
-
-                        <!-- Total Price -->
-                        <div class="form-group">
-                            <label for="totalPrice">Total Price</label>
-                            <input type="number" class="form-control" id="totalPrice" name="totalPrice" readonly required />
-                            <div class="invalid-feedback">Please select a service to calculate price.</div>
-                        </div>
-
-                        <input type="hidden" name="status" value="COMPLETED" />
-                    </div>
-                    <div class="modal-footer">
-                        <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                        <button class="btn btn-primary" type="submit">Save Transaction</button>
-                    </div>
-                </form>
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <form th:action="@{/admin/transactions}" method="post" class="needs-validation" novalidate>
+            <div class="modal-header">
+              <h5 class="modal-title" id="addTransactionModalLabel">New Transaction</h5>
+              <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">×</span>
+              </button>
             </div>
+            <div class="modal-body">
+              <!-- Customer Name -->
+              <div class="form-group">
+                <label for="customerName">Customer Name</label>
+                <input type="text" class="form-control" id="customerName" name="customerName" placeholder="Enter customer name" required />
+                <div class="invalid-feedback">Customer name cannot be empty.</div>
+              </div>
+
+              <!-- Service -->
+              <div class="form-group">
+                <label for="serviceSelect">Service</label>
+                <select class="form-control" id="serviceSelect" name="serviceId" required>
+                  <option value="">Select Service</option>
+                  <option th:each="svc : ${services}" th:value="${svc.id}" th:text="${svc.name}" th:attr="data-price=${svc.price},data-name=${svc.name}"></option>
+                </select>
+                <input type="hidden" id="serviceName" name="serviceName" />
+                <div class="invalid-feedback">Please select a service.</div>
+              </div>
+
+              <!-- Kapster -->
+              <div class="form-group">
+                <label for="kapsterSelect">Kapster</label>
+                <select class="form-control" id="kapsterSelect" name="kapsterId" required>
+                  <option value="">Select Kapster</option>
+                  <option th:each="kps : ${kapsters}" th:value="${kps.id}" th:text="${kps.name}" th:attr="data-name=${kps.name}"></option>
+                </select>
+                <input type="hidden" id="kapsterName" name="kapsterName" />
+                <div class="invalid-feedback">Please select a kapster.</div>
+              </div>
+
+              <!-- Total Price -->
+              <div class="form-group">
+                <label for="totalPrice">Total Price</label>
+                <input type="number" class="form-control" id="totalPrice" name="totalPrice" readonly required />
+                <div class="invalid-feedback">Please select a service to calculate price.</div>
+              </div>
+
+              <input type="hidden" name="status" value="COMPLETED" />
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+              <button class="btn btn-primary" type="submit">Save Transaction</button>
+            </div>
+          </form>
         </div>
+      </div>
     </div>
 
     <!-- Edit Transaction Modal-->
@@ -423,7 +424,5 @@
     <script th:src="@{/admin/js/validation/pos-validation.js}"></script>
     <script th:src="@{/admin/js/handler/transaction-handler.js}"></script>
     <script th:src="@{/admin/js/handler/alert-handler.js}"></script>
-
-
   </body>
 </html>
