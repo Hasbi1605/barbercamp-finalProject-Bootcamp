@@ -3,6 +3,7 @@ package com.barbershop.serverapp.service;
 import com.barbershop.serverapp.model.ServiceEntity;
 import com.barbershop.serverapp.repository.ServiceRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.dao.DataIntegrityViolationException;
 import java.util.List;
 
 @Service
@@ -28,6 +29,10 @@ public class ServiceService {
     }
 
     public void delete(Long id) {
-        serviceRepository.deleteById(id);
+        try {
+            serviceRepository.deleteById(id);
+        } catch (DataIntegrityViolationException e) {
+            throw new RuntimeException("Cannot delete service. It is being used by reservations or transactions.");
+        }
     }
 }

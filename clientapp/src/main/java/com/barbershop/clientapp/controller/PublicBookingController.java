@@ -47,11 +47,10 @@ public class PublicBookingController {
                 }
             }
             
-            Reservation savedReservation = reservationService.create(reservation);
+            reservationService.create(reservation);
             
             redirectAttributes.addFlashAttribute("successMessage", 
-                "Booking berhasil! Kode reservasi Anda: " + 
-                (savedReservation.getReservationCode() != null ? savedReservation.getReservationCode() : ""));
+                "Booking berhasil! Silahkan tunggu konfirmasi admin via WhatsApp.");
             
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("errorMessage", 

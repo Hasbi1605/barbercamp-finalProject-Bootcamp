@@ -2,6 +2,7 @@ package com.barbershop.serverapp.controller;
 
 import com.barbershop.serverapp.model.ServiceEntity;
 import com.barbershop.serverapp.service.ServiceService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -38,7 +39,12 @@ public class ServiceController {
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        serviceService.delete(id);
+    public ResponseEntity<?> delete(@PathVariable Long id) {
+        try {
+            serviceService.delete(id);
+            return ResponseEntity.ok().build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }

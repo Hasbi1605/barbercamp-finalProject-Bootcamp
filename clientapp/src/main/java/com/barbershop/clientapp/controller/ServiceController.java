@@ -37,8 +37,12 @@ public class ServiceController {
 
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
-        serviceService.delete(id);
-        redirectAttributes.addFlashAttribute("deleteMessage", "Sevice deleted successfully!");
+        try {
+            serviceService.delete(id);
+            redirectAttributes.addFlashAttribute("deleteMessage", "Service deleted successfully!");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Gagal menghapus layanan! Layanan ini mungkin masih digunakan oleh reservasi atau transaksi.");
+        }
         return "redirect:/admin/services";
     }
 
